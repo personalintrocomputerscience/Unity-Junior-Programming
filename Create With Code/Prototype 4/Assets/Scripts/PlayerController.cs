@@ -6,12 +6,14 @@ public class PlayerController : MonoBehaviour
 
     private InputSystem_Actions controls;
     private Rigidbody playerRb;
+    private GameObject focalPoint;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         controls = new InputSystem_Actions();
         playerRb = GetComponent<Rigidbody>();
+        focalPoint = GameObject.Find("Focal Point");
     }
 
     private void OnEnable()
@@ -27,6 +29,6 @@ public class PlayerController : MonoBehaviour
 
         float forwardInput = moveInput.y;
 
-        playerRb.AddForce(Vector3.forward * forwardInput * playerSpeed * Time.deltaTime);
+        playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
     }
 }
