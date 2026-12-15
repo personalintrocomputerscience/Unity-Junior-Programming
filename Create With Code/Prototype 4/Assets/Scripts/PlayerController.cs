@@ -2,18 +2,22 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    public float rotationSpeed = 150f;
+    public float playerSpeed = 150f;
+
     private InputSystem_Actions controls;
+    private Rigidbody playerRb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         controls = new InputSystem_Actions();
+        playerRb = GetComponent<Rigidbody>();
     }
 
     private void OnEnable()
     {
-        controls.Player.Enable;
+        controls.Player.Enable();
+        Debug.Log(controls.Player.Move);
     }
 
     // Update is called once per frame
@@ -23,6 +27,6 @@ public class PlayerController : MonoBehaviour
 
         float forwardInput = moveInput.y;
 
-        transform.Rotate(Vector3.up, forwardInput * rotationSpeed * Time.deltaTime);
+        playerRb.AddForce(Vector3.forward * forwardInput * playerSpeed * Time.deltaTime);
     }
 }
